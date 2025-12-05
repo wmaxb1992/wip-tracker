@@ -1,0 +1,457 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-transform: uppercase;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* Login Screen */
+.screen { width: 100%; }
+
+.login-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.login-container h1 { color: #333; margin-bottom: 10px; }
+.login-container p { color: #666; margin-bottom: 30px; }
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #4a90d9;
+}
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-primary { background: #4a90d9; color: white; }
+.btn-primary:hover { background: #3a7fc8; }
+.btn-secondary { background: #e0e0e0; color: #333; }
+.btn-secondary:hover { background: #d0d0d0; }
+
+.error { color: #e74c3c; margin-top: 15px; }
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-left { display: flex; align-items: center; gap: 10px; }
+.header-left h1 { font-size: 16px; color: #333; }
+
+.role-badge {
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.role-badge.admin { background: #e74c3c; color: white; }
+.role-badge.contractor { background: #27ae60; color: white; }
+
+.header-right { display: flex; align-items: center; gap: 10px; }
+#user-name { color: #666; font-size: 12px; }
+
+/* Main Content */
+main { padding: 10px 20px; }
+
+.controls { margin-bottom: 8px; }
+
+.controls .btn {
+    padding: 6px 12px;
+    font-size: 11px;
+}
+
+#cuts-table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal h2 { margin-bottom: 20px; color: #333; }
+
+/* File upload button in table */
+.file-upload-btn {
+    padding: 4px 8px;
+    background: #4a90d9;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.file-link {
+    color: #4a90d9;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+/* Table text styling */
+.tabulator {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+/* Fix header/body column alignment */
+.tabulator .tabulator-header {
+    padding-right: 0 !important;
+}
+
+.tabulator .tabulator-header .tabulator-calcs-holder {
+    padding-right: 0 !important;
+}
+
+.tabulator-row .tabulator-cell:last-child,
+.tabulator .tabulator-header .tabulator-col:last-child {
+    border-right: none;
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.tabulator .tabulator-cell {
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.tabulator .tabulator-row {
+    min-height: 35px;
+}
+
+/* Progress bar styling */
+.tabulator .tabulator-cell[tabulator-field="progress"] {
+    padding: 5px;
+}
+
+/* Production stage cells - fill entire cell */
+.tabulator .tabulator-cell:has(.stage-cell) {
+    padding: 0 !important;
+}
+
+.stage-cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    min-height: 35px;
+}
+
+.stage-days {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 2px #000, 0 0 2px #000;
+    z-index: 1;
+}
+
+.stage-done {
+    font-size: 18px;
+    color: #27ae60;
+}
+
+.stage-pending {
+    font-size: 18px;
+    color: #666;
+}
+
+/* Status background colors */
+.stage-status-done {
+    background: #d4edda;
+}
+
+.stage-status-ok {
+    background: #d4edda;
+}
+
+.stage-status-warning {
+    background: #fff3cd;
+}
+
+.stage-status-late {
+    background: #f8d7da;
+}
+
+.stage-cell:hover .stage-done,
+.stage-cell:hover .stage-pending {
+    transform: scale(1.2);
+}
+
+/* Thick borders around Processes group */
+.tabulator .tabulator-header .tabulator-col[tabulator-field="stage_cut"],
+.tabulator .tabulator-cell[tabulator-field="stage_cut"] {
+    border-left: 3px solid #ddd !important;
+}
+
+.tabulator .tabulator-header .tabulator-col[tabulator-field="total_days"],
+.tabulator .tabulator-cell[tabulator-field="total_days"] {
+    border-right: 3px solid #ddd !important;
+}
+
+/* Extend thick border through the group header */
+.tabulator .tabulator-header .tabulator-col.tabulator-col-group {
+    border-left: 3px solid #ddd !important;
+    border-right: 3px solid #ddd !important;
+}
+
+/* Vertical header text */
+.vertical-header {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    display: inline-block;
+    font-size: 9px;
+    line-height: 1;
+}
+
+/* Center column group headers */
+.tabulator .tabulator-header .tabulator-col.tabulator-col-group .tabulator-col-title {
+    text-align: center;
+}
+
+/* Fix table grid lines */
+.tabulator .tabulator-header .tabulator-col {
+    border-right: 1px solid #ddd;
+}
+
+.tabulator .tabulator-cell {
+    border-right: 1px solid #ddd;
+}
+
+.tabulator .tabulator-row {
+    border-bottom: 1px solid #ddd;
+}
+
+/* Size Matrix Modal */
+.modal-wide {
+    max-width: 700px;
+}
+
+#size-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+    font-size: 12px;
+}
+
+#size-matrix th, #size-matrix td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+#size-matrix th {
+    background: #4a90d9;
+    color: white;
+    font-weight: 600;
+}
+
+#size-matrix input {
+    width: 50px;
+    padding: 4px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12px;
+}
+
+#size-matrix input.color-input {
+    width: 100px;
+}
+
+#size-matrix tfoot td {
+    background: #f5f5f5;
+    font-weight: 600;
+}
+
+#size-matrix .row-total {
+    background: #f0f0f0;
+    font-weight: 600;
+}
+
+#size-matrix .delete-row-btn {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+.modal-actions {
+    margin-top: 20px;
+    text-align: right;
+}
+
+#add-color-row {
+    margin-top: 10px;
+}
+
+/* Process Modal */
+.modal-small {
+    max-width: 350px;
+}
+
+#process-modal .form-group {
+    margin-bottom: 15px;
+}
+
+#process-modal input[type="number"],
+#process-modal input[type="date"] {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#process-modal label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+/* Print button */
+.print-btn {
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.print-btn:hover {
+    transform: scale(1.2);
+}
+
+/* PDF Preview Popover */
+.pdf-preview-popover {
+    display: none;
+    position: fixed;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    padding: 12px;
+    z-index: 9999;
+    width: 220px;
+    pointer-events: none;
+}
+
+.pdf-preview-header {
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+}
+
+.pdf-preview-content {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.pdf-preview-content img {
+    flex-shrink: 0;
+}
+
+.pdf-preview-info {
+    font-size: 10px;
+    line-height: 1.6;
+    text-transform: none;
+}
+
+.pdf-preview-footer {
+    font-size: 9px;
+    color: #888;
+    text-align: center;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #eee;
+}

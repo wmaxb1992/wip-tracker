@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIP Tracker - Cuts Management</title>
+    <link href="https://unpkg.com/tabulator-tables@5.5.0/dist/css/tabulator.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Luxon for Tabulator date handling -->
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3.4.4/build/global/luxon.min.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.1/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen">
+        <div class="login-container">
+            <h1>🧵 WIP Tracker</h1>
+            <p>Work In Progress - Cuts Management</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" required placeholder="Enter username">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required placeholder="Enter password">
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <p id="login-error" class="error"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="app-screen" class="screen hidden">
+        <header>
+            <div class="header-left">
+                <h1>🧵 WIP Tracker</h1>
+                <span id="user-role" class="role-badge"></span>
+            </div>
+            <div class="header-right">
+                <span id="user-name"></span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- Admin Controls -->
+            <div id="admin-controls" class="controls hidden">
+                <button id="add-cut-btn" class="btn btn-primary">+ Add New Cut</button>
+            </div>
+
+            <!-- Table Container -->
+            <div id="cuts-table"></div>
+
+            <!-- File Upload Modal -->
+            <div id="upload-modal" class="modal hidden">
+                <div class="modal-content">
+                    <span class="close-modal">&times;</span>
+                    <h2>Upload File</h2>
+                    <input type="hidden" id="upload-cut-id">
+                    <input type="hidden" id="upload-field">
+                    <input type="file" id="file-input" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx">
+                    <button id="upload-btn" class="btn btn-primary">Upload</button>
+                    <p id="upload-status"></p>
+                </div>
+            </div>
+
+            <!-- Size Matrix Modal -->
+            <div id="size-modal" class="modal hidden">
+                <div class="modal-content modal-wide">
+                    <span class="close-modal">&times;</span>
+                    <h2>Size Breakdown</h2>
+                    <input type="hidden" id="size-cut-id">
+                    <div id="size-matrix-container">
+                        <table id="size-matrix">
+                            <thead>
+                                <tr>
+                                    <th>Color</th>
+                                    <th>XS</th>
+                                    <th>S</th>
+                                    <th>M</th>
+                                    <th>L</th>
+                                    <th>XL</th>
+                                    <th>XXL</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="size-matrix-body">
+                            </tbody>
+                            <tfoot>
+                                <tr id="size-matrix-totals">
+                                    <td><strong>Total</strong></td>
+                                    <td id="total-xs">0</td>
+                                    <td id="total-s">0</td>
+                                    <td id="total-m">0</td>
+                                    <td id="total-l">0</td>
+                                    <td id="total-xl">0</td>
+                                    <td id="total-xxl">0</td>
+                                    <td id="total-all">0</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <button id="add-color-row" class="btn btn-secondary">+ Add Color</button>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="save-size-matrix" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process Stage Modal -->
+            <div id="process-modal" class="modal hidden">
+                <div class="modal-content modal-small">
+                    <span class="close-modal">&times;</span>
+                    <h2 id="process-modal-title">Process Details</h2>
+                    <input type="hidden" id="process-cut-id">
+                    <input type="hidden" id="process-stage-field">
+                    <input type="hidden" id="process-days-field">
+                    <div class="form-group">
+                        <label for="process-days">Days to Complete</label>
+                        <input type="number" id="process-days" min="0" placeholder="Enter days">
+                    </div>
+                    <div class="form-group">
+                        <label for="process-complete-date">Completion Date</label>
+                        <input type="date" id="process-complete-date">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="process-completed"> Mark as Completed
+                        </label>
+                    </div>
+                    <div class="modal-actions">
+                        <button id="save-process" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/tabulator-tables@5.5.0/dist/js/tabulator.min.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+    <!-- Live reload for development -->
+    <script>
+        if (location.hostname === 'localhost') {
+            const evtSource = new EventSource('/_reload');
+            evtSource.onmessage = (e) => {
+                if (e.data === 'reload') location.reload();
+            };
+        }
+    </script>
+</body>
+</html>
+
